@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Prescription</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f4f6f9;
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            border-radius: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Add Prescription</h2>
+
+<form th:action="@{/prescriptions/save}"
+      th:object="${prescription}"
+      method="post">
+
+    <label>Patient Name</label>
+    <input type="text"
+           th:field="*{patientName}"
+           required>
+
+    <label>Doctor Name</label>
+    <input type="text"
+           th:field="*{doctorName}"
+           required>
+
+    <label>Diagnosis</label>
+    <input type="text"
+           th:field="*{diagnosis}"
+           required>
+
+    <label>Medicine</label>
+    <input type="text"
+           th:field="*{medicine}"
+           required>
+
+    <label>Dosage</label>
+    <input type="text"
+           th:field="*{dosage}"
+           placeholder="Example: 1 tablet twice daily"
+           required>
+
+    <label>Instructions</label>
+    <textarea th:field="*{instructions}"
+              rows="3"></textarea>
+
+    <button type="submit">Save Prescription</button>
+</form>
+
+<a th:href="@{/prescriptions}">Back to Prescription List</a>
+
+</body>
+</html>

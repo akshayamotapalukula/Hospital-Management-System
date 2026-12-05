@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            width: 200px;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px #ccc;
+        }
+
+        .card a {
+            display: block;
+            margin-top: 15px;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .card a:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Hospital Management System</h1>
+    <p>Dashboard</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Patients</h2>
+        <a th:href="@{/patients}">Manage Patients</a>
+    </div>
+
+    <div class="card">
+        <h2>Doctors</h2>
+        <a th:href="@{/doctors}">Manage Doctors</a>
+    </div>
+
+    <div class="card">
+        <h2>Appointments</h2>
+        <a th:href="@{/appointments}">Manage Appointments</a>
+    </div>
+
+    <div class="card">
+        <h2>Prescriptions</h2>
+        <a th:href="@{/prescriptions}">Manage Prescriptions</a>
+    </div>
+
+    <div class="card">
+        <h2>Users</h2>
+        <a th:href="@{/users/register}">Register User</a>
+    </div>
+  
+<div class="card">
+    <h2>Billing</h2>
+    <a th:href="@{/bills}">Manage Bills</a>
+</div>
+
+</div>
+
+</body>
+</html>

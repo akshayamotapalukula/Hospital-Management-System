@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Prescription List</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f4f6f9;
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        a, button {
+            padding: 8px 12px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .add {
+            background: #16a34a;
+            color: white;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .delete {
+            background: #dc2626;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Prescription Management</h2>
+
+<a class="add" th:href="@{/prescriptions/new}">
+    Add New Prescription
+</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Diagnosis</th>
+            <th>Medicine</th>
+            <th>Dosage</th>
+            <th>Instructions</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="p : ${prescriptions}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.patientName}"></td>
+            <td th:text="${p.doctorName}"></td>
+            <td th:text="${p.diagnosis}"></td>
+            <td th:text="${p.medicine}"></td>
+            <td th:text="${p.dosage}"></td>
+            <td th:text="${p.instructions}"></td>
+            <td th:text="${p.prescriptionDate}"></td>
+
+            <td>
+                <form th:action="@{/prescriptions/delete/{id}(id=${p.id})}"
+                      method="post">
+                    <button class="delete" type="submit">
+                        Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(prescriptions)}">
+            <td colspan="9">No prescriptions found.</td>
+        </tr>
+    </tbody>
+</table>
+
+<br>
+
+<a th:href="@{/dashboard}">Back to Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Edit Patient</title>
+</head>
+
+<body>
+
+    <h2>Edit Patient Details</h2>
+
+    <form th:action="@{/patients/update/{id}(id=${patient.id})}"
+          th:object="${patient}"
+          method="post">
+
+        First Name:
+        <input type="text" th:field="*{firstName}" required>
+        <br><br>
+
+        Last Name:
+        <input type="text" th:field="*{lastName}" required>
+        <br><br>
+
+        Date of Birth:
+        <input type="date" th:field="*{dob}">
+        <br><br>
+
+        Gender:
+        <select th:field="*{gender}">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <br><br>
+
+        Address:
+        <textarea th:field="*{address}"></textarea>
+        <br><br>
+
+        Phone:
+        <input type="text" th:field="*{phone}">
+        <br><br>
+
+        Email:
+        <input type="email" th:field="*{email}">
+        <br><br>
+
+        Blood Group:
+        <input type="text" th:field="*{bloodGroup}">
+        <br><br>
+
+        Allergies:
+        <input type="text" th:field="*{allergies}">
+        <br><br>
+
+        Emergency Contact:
+        <input type="text" th:field="*{emergencyContact}">
+        <br><br>
+
+        <button type="submit">Update Patient</button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/patients}">Back to Patient List</a>
+
+</body>
+</html>

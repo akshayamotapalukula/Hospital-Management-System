@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #2980b9;
+            color: white;
+        }
+
+        a, button {
+            padding: 6px 10px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .add {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .edit {
+            background: #f39c12;
+            color: white;
+        }
+
+        .delete {
+            background: #e74c3c;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Doctor Management</h2>
+
+<a class="add" th:href="@{/doctors/new}">
+    Add New Doctor
+</a>
+
+<form action="/doctors/search" method="get">
+    <input type="text"
+           name="keyword"
+           placeholder="Search doctor by name"
+           th:value="${keyword}"
+           required>
+
+    <button type="submit">Search</button>
+</form>
+
+<a href="/doctors">Show All Doctors</a>
+
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Qualification</th>
+            <th>Experience</th>
+            <th>Fee</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="d : ${doctors}">
+            <td th:text="${d.id}"></td>
+
+            <td th:text="${d.firstName + ' ' + d.lastName}"></td>
+
+            <td th:text="${d.specialization}"></td>
+
+            <td th:text="${d.phone}"></td>
+
+            <td th:text="${d.email}"></td>
+
+            <td th:text="${d.qualification}"></td>
+
+            <td th:text="${d.experience}"></td>
+
+            <td th:text="${d.consultationFee}"></td>
+
+            <td>
+                <a class="edit"
+                   th:href="@{/doctors/edit/{id}(id=${d.id})}">
+                    Edit
+                </a>
+
+                <form th:action="@{/doctors/delete/{id}(id=${d.id})}"
+                      method="post"
+                      style="display:inline">
+
+                    <button class="delete"
+                            type="submit"
+                            onclick="return confirm('Delete this doctor?')">
+                        Delete
+                    </button>
+
+                </form>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<br>
+
+<a th:href="@{/patients}">Back to Patients</a>
+
+</body>
+</html>

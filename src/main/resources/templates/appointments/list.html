@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        a, button {
+            padding: 6px 10px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .add {
+            display: inline-block;
+            margin-bottom: 15px;
+            background: #28a745;
+            color: white;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Appointment List</h2>
+
+<a class="add" th:href="@{/appointments/new}">
+    Book New Appointment
+</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="a : ${appointments}">
+        <td th:text="${a.id}"></td>
+
+        <td th:text="${a.patient.firstName + ' ' + a.patient.lastName}"></td>
+
+        <td th:text="${a.doctor.firstName + ' ' + a.doctor.lastName}"></td>
+
+        <td th:text="${a.appointmentDate}"></td>
+
+        <td th:text="${a.appointmentTime}"></td>
+
+        <td th:text="${a.reason}"></td>
+
+        <td th:text="${a.status}"></td>
+
+        <td>
+            <a th:href="@{/appointments/edit/{id}(id=${a.id})}">
+                Edit
+            </a>
+
+            <form th:action="@{/appointments/delete/{id}(id=${a.id})}"
+                  method="post"
+                  style="display:inline;">
+
+                <button type="submit"
+                        onclick="return confirm('Delete this appointment?')">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

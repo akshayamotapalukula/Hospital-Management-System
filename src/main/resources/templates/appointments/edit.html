@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Appointment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Edit Appointment</h2>
+
+    <form th:action="@{/appointments/update/{id}(id=${appointment.id})}"
+          th:object="${appointment}" method="post">
+
+        <label>Patient:</label>
+        <select th:field="*{patient.id}" required>
+            <option th:each="p : ${patients}"
+                    th:value="${p.id}"
+                    th:text="${p.firstName + ' ' + p.lastName}">
+            </option>
+        </select>
+
+        <label>Doctor:</label>
+        <select th:field="*{doctor.id}" required>
+            <option th:each="d : ${doctors}"
+                    th:value="${d.id}"
+                    th:text="${d.firstName + ' ' + d.lastName}">
+            </option>
+        </select>
+
+        <label>Appointment Date:</label>
+        <input type="date" th:field="*{appointmentDate}" required>
+
+        <label>Appointment Time:</label>
+        <input type="time" th:field="*{appointmentTime}" required>
+
+        <label>Reason:</label>
+        <textarea th:field="*{reason}" required></textarea>
+
+        <label>Status:</label>
+        <select th:field="*{status}">
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <button type="submit">Update Appointment</button>
+    </form>
+
+    <a th:href="@{/appointments}">Back to Appointment List</a>
+</div>
+
+</body>
+</html>

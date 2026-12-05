@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Patient List</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f6fc;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #1769aa;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1769aa;
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .add {
+            display: inline-block;
+            padding: 10px;
+            background: #1769aa;
+            color: white;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Patient Management</h2>
+
+    <a class="add" th:href="@{/patients/new}">
+        Add New Patient
+    </a>
+
+
+<form action="/patients/search" method="get">
+    <input type="text"
+           name="keyword"
+           placeholder="Enter patient name"
+           th:value="${keyword}"
+           required>
+
+    <button type="submit">Search</button>
+</form>
+
+<a href="/patients">Show All Patients</a>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Blood Group</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="p : ${patients}">
+
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.firstName}"></td>
+                <td th:text="${p.lastName}"></td>
+                <td th:text="${p.phone}"></td>
+                <td th:text="${p.email}"></td>
+                <td th:text="${p.bloodGroup}"></td>
+
+                <td>
+                    <a th:href="@{/patients/edit/{id}(id=${p.id})}">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/patients/delete/{id}(id=${p.id})}"
+      method="post" style="display:inline">
+
+    <button type="submit"
+            onclick="return confirm('Delete this patient?')">
+        Delete
+    </button>
+
+</form>
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
